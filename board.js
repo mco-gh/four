@@ -1,5 +1,6 @@
 // Draws a Four board: discs fall behind a frame with holes in it. Each
 // column is a button, so a mouse, a finger or the keyboard can drop a disc.
+import { t, tn } from './i18n.js';
 import { COLS, ROWS, at, canDrop } from './rules.js';
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -33,7 +34,8 @@ export class Board {
       this.colLayer.remove();
       return;
     }
-    this.colLayer.setAttribute('aria-label', 'Columns');
+    this.colLayer.dataset.i18nLabel = 'board.columns';     // kept up to date by i18n.js
+    this.colLayer.setAttribute('aria-label', t('board.columns'));
     this.buttons = Array.from({ length: COLS }, (_, col) => {
       const button = document.createElement('button');
       button.type = 'button';
@@ -130,7 +132,7 @@ export class Board {
       const ok = this.active && game && canDrop(game, c);
       button.setAttribute('aria-disabled', String(!ok));
       button.classList.toggle('hot', ok && c === col);
-      button.setAttribute('aria-label', `Column ${c + 1}${free ? `, ${free} space${free === 1 ? '' : 's'} left` : ', full'}`);
+      button.setAttribute('aria-label', free ? tn('column', free, { c: c + 1 }) : t('column.full', { c: c + 1 }));
     });
   }
 

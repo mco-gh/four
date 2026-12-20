@@ -9,9 +9,9 @@ const WIN = 1e6;
 
 // How far ahead each level looks, and how often it just plays something.
 export const LEVELS = {
-  easy: { name: 'Easy', depth: 2, wander: 0.45 },
-  medium: { name: 'Medium', depth: 4, wander: 0.08 },
-  hard: { name: 'Hard', depth: 8, wander: 0 },
+  easy: { depth: 2, wander: 0.45 },
+  medium: { depth: 4, wander: 0.08 },
+  hard: { depth: 8, wander: 0 },
 };
 
 /** Same shape as openLink() in net.js. */
