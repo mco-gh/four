@@ -33,17 +33,18 @@ class Introducer {
 }
 
 const test = base.extend({
-  /** newPlayer() opens the app in a browser of its own, as another person would. */
+  /** newPlayer() opens the app in a browser of its own, as another person would. `prepare` runs before it opens. */
   newPlayer: async ({ browser, contextOptions, baseURL }, use) => {
     const introducer = new Introducer();
     const contexts = [];
-    await use(async (path = '/') => {
+    await use(async (path = '/', prepare = async () => {}) => {
       const context = await browser.newContext({
         ...contextOptions, baseURL, permissions: ['camera', 'microphone', 'clipboard-read', 'clipboard-write'],
       });
       contexts.push(context);
       await introducer.serve(context);
       const page = await context.newPage();
+      await prepare(page);
       await page.goto(path);
       return page;
     });
