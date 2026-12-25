@@ -12,11 +12,11 @@ It is a static app with no build step: open `index.html` from any web server. Th
 - `languages/`: all the text, in English, French, Spanish and German. `i18n.js` puts it on the page.
 - `build/check-i18n.mjs`: finds missing or mismatched translations. Run it after changing any text.
 
-This repo is mounted in [mco-gh/mco.dev](https://github.com/mco-gh/mco.dev) as a git submodule at `static/four`. After pushing a change here, update the submodule pointer there to publish it:
+This repo is mounted in [mco-gh/mco.dev](https://github.com/mco-gh/mco.dev) as a git submodule at `apps/four`. After pushing a change here, update the submodule pointer there to publish it:
 
 ```bash
 cd mco.dev
-git submodule update --remote static/four
+git submodule update --remote apps/four
 git commit -am "Update four"
 git push
 ```
